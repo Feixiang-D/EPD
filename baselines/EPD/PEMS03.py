@@ -80,7 +80,7 @@ MODEL_PARAM = {
     "log_samples": 1,
     "adj_gat": adjgat,
     "graphwave": gwv,
-    "topk": 20
+    "topk": 18    #20 m
 }
 NUM_EPOCHS = 100
 
