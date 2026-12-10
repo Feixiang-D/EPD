@@ -126,7 +126,16 @@ class TCNAndPivGCN(nn.Module):
         mask = torch.zeros(N, dtype=torch.bool,device=x.device)
         mask[topk_indices] = True
         masked_matrix = adjp * mask.unsqueeze(1) * mask.unsqueeze(0)
-        adjp = F.softmax(F.relu(masked_matrix), dim=1)
+
+        # ========== --------------------------------
+        adjp = F.relu(masked_matrix)
+        row_sum = adjp.sum(dim=1, keepdim=True)
+        row_sum = torch.clamp(row_sum, min=1e-8)
+        adjp = adjp / row_sum
+        # ========== --------------------------------
+
+        
+        # adjp = F.softmax(F.relu(masked_matrix), dim=1)
         return (adjp.unsqueeze(0))
 
     def forward(self, x):
