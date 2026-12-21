@@ -71,7 +71,7 @@ MODEL_PARAM = {
     "init_path_weekly": 'datasets/PEMS07/weekly_init.npy',
     "adj": torch.tensor(adj_mx[0]),
     "alpha": 1.5,  # 2
-    "F_low": 1,
+    "F_low": 2,
     "embed_size": 32,
     "hidden_size": 32,
     "fc_hidden_size": 64,
